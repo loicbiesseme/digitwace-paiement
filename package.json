@@ -12,7 +12,9 @@
     "start:test": "node --import tsx src/server.ts --test",
     "demo": "node --import tsx scripts/demo.ts",
     "test": "node --import tsx --test test/*.test.ts",
-    "test:scenarios": "node --import tsx --test --test-reporter=spec test/enonce.test.ts",
+    "dev:worker": "npx --yes wrangler@4.124.0 dev",
+    "deploy": "npx --yes wrangler@4.124.0 deploy",
+    "test:scenarios":"node --import tsx --test --test-reporter=spec test/enonce.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

@@ -4,7 +4,7 @@ Test technique réalisé par **Loïc Biesseme**.
 
 Une API REST et une page web pour créer des utilisateurs disposant d'un solde en FCFA, effectuer des paiements et les consulter.
 
-TypeScript · Node.js · Fastify · SQLite (module intégré `node:sqlite`)
+TypeScript · Node.js · Fastify · SQLite (module intégré `node:sqlite`) · déployable sur Cloudflare Workers
 
 | Livrable | Où le trouver |
 |---|---|
@@ -94,7 +94,35 @@ npm run demo
 
 Le détail est dans le [guide de test](docs/TESTS.md).
 
-## Accès public temporaire (facultatif)
+## Déploiement sur Cloudflare Workers
+
+L'application s'exécute aussi sur Cloudflare Workers : les fichiers de `public/` sont servis par Cloudflare et l'API par un Durable Object doté d'une base SQLite. La configuration est dans `wrangler.jsonc`.
+
+Depuis le tableau de bord Cloudflare, en important le dépôt GitHub dans « Workers & Pages » :
+
+| Champ | Valeur |
+|---|---|
+| Nom du Worker | `digitwace-paiement` (identique à `wrangler.jsonc`) |
+| Branche | `main` |
+| Build command | `npm run typecheck` |
+| Deploy command | `npx --yes wrangler@4.124.0 deploy` |
+| Root directory | `/` |
+
+Ou depuis un poste de travail, après `npx wrangler@4.124.0 login` :
+
+```powershell
+npm run deploy
+```
+
+Pour essayer le moteur Workers en local (http://127.0.0.1:8787) :
+
+```powershell
+npm run dev:worker
+```
+
+`wrangler.jsonc` active la simulation de panne et l'ajout de fonds pour l'évaluation. Retirer le bloc `vars` en usage normal.
+
+## Accès public temporaire depuis son poste (facultatif)
 
 Avec [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/) installé et le serveur démarré, dans un second terminal :
 

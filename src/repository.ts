@@ -1,4 +1,4 @@
-import type { Database } from './db.ts';
+import type { Database } from './database.ts';
 
 export type PaymentStatus = 'PENDING' | 'SUCCEEDED' | 'FAILED';
 export type FailureReason = 'INSUFFICIENT_FUNDS' | 'PROCESSING_ERROR';

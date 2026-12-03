@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import { type Database, transaction } from './db.ts';
+import { type Database, transaction } from './database.ts';
 import { DomainError, invalid } from './errors.ts';
 import { createRepository, type Payment } from './repository.ts';
 import { MAX_AMOUNT, parseAmount, parseDescription, parseIdempotencyKey, parseUserId } from './validation.ts';

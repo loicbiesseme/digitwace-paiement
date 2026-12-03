@@ -1,5 +1,5 @@
 import { createHash, randomBytes, randomInt, randomUUID } from 'node:crypto';
-import { type Database, transaction } from './db.ts';
+import { type Database, transaction } from './database.ts';
 import { DomainError } from './errors.ts';
 import { hashPassword, verifyPassword } from './password.ts';
 import { createRepository, type User } from './repository.ts';

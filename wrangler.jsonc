@@ -1,0 +1,18 @@
+// Configuration Cloudflare Workers.
+{
+  "name": "digitwace-paiement",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./public" },
+  "durable_objects": {
+    "bindings": [{ "name": "PAYMENTS", "class_name": "PaymentsObject" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PaymentsObject"] }],
+  // Outils de démonstration pour l'évaluation. Retirer ces deux lignes en usage normal.
+  "vars": {
+    "ALLOW_FAILURE_SIMULATION": "1",
+    "ALLOW_TEST_FUNDS": "1"
+  },
+  "observability": { "enabled": true }
+}

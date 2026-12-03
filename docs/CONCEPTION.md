@@ -14,12 +14,15 @@ La page web et les clients en ligne de commande utilisent la même API REST.
 | Fichier | Rôle |
 |---|---|
 | `public/` | application web et page de test de l'API (`/api`), en HTML, CSS et JavaScript sans framework |
-| `src/app.ts` | routes HTTP |
+| `src/routes.ts` | routes de l'API, indépendantes du serveur |
+| `src/app.ts` | serveur Node.js (Fastify) |
+| `src/worker.ts` | point d'entrée Cloudflare Workers |
 | `src/payment-service.ts` | règles de paiement et transactions |
 | `src/account-service.ts` | inscription, connexion, sessions |
 | `src/password.ts` | hachage des mots de passe |
 | `src/repository.ts` | requêtes SQL paramétrées |
-| `src/db.ts` | schéma et gestion des transactions |
+| `src/database.ts` | schéma et transactions, communs aux deux environnements |
+| `src/db.ts` | ouverture de la base sous Node.js |
 | `src/validation.ts` | contrôle des entrées |
 | `src/server.ts` | configuration et démarrage |
 
@@ -124,6 +127,20 @@ Codes de `POST /payments` : 201 réussi · 200 demande déjà traitée avec succ
 L'API du pilote SQLite est synchrone : dans un processus, aucune requête ne s'intercale au milieu d'une transaction. Entre processus, c'est le verrou de SQLite qui protège, ce que vérifient les tests de concurrence.
 
 La police de la page (Nunito, licence SIL OFL) est servie par l'application.
+
+## Deux environnements d'exécution
+
+Les règles, les requêtes SQL et les routes sont les mêmes partout.
+
+| | Node.js (local, tests) | Cloudflare Workers (en ligne) |
+|---|---|---|
+| Serveur HTTP | Fastify | `fetch` du Worker |
+| Base | `node:sqlite`, dans un fichier | SQLite d'un Durable Object |
+| Transactions | `BEGIN IMMEDIATE` | `transactionSync` |
+| Demandes simultanées | verrou d'écriture de SQLite | une instance unique exécute les demandes l'une après l'autre |
+| Fichiers de la page | servis par Fastify | servis par Cloudflare |
+
+Les tests automatisés s'exécutent sous Node.js. Une instance unique est un choix simple et cohérent ; elle limite en contrepartie le débit.
 
 ## Limites et évolutions
 
