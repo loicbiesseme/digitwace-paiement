@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tests de l'API · Mini-système de paiement</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/api.css">
+</head>
+<body class="api">
+  <main>
+    <header class="top">
+      <div>
+        <h1>Tests de l'API</h1>
+        <p class="muted">Session du navigateur : <strong id="session">…</strong></p>
+      </div>
+      <a href="/">Retour à l'application</a>
+    </header>
+
+    <div class="layout">
+      <nav aria-label="Tests disponibles">
+        <button id="run-all" type="button">Tout lancer</button>
+        <p id="summary" class="muted" role="status"></p>
+        <div id="menu"></div>
+      </nav>
+
+      <div class="content">
+        <section id="test-view">
+          <h2 id="test-title"></h2>
+          <p id="test-goal"></p>
+          <p id="test-warning" class="ko" hidden>La simulation de panne est désactivée : démarrer le serveur avec <code>npm run start:test</code>.</p>
+          <form id="params"></form>
+          <p id="verdict" role="status" hidden></p>
+          <div id="steps"></div>
+        </section>
+
+        <section id="editor-view" hidden>
+          <h2>Requête libre</h2>
+          <form id="editor">
+            <label class="full">Modèle <select name="template"></select></label>
+            <label class="method">Méthode
+              <select name="method"><option>GET</option><option>POST</option><option>DELETE</option></select>
+            </label>
+            <label>URL <input name="path" required spellcheck="false"></label>
+            <label class="full">En-têtes (un par ligne, « Nom: valeur ») <textarea name="headers" rows="3" spellcheck="false"></textarea></label>
+            <label class="full">Corps (JSON) <textarea name="body" rows="7" spellcheck="false"></textarea></label>
+            <label class="check"><input name="anonymous" type="checkbox"> Envoyer sans le cookie de session</label>
+            <button>Envoyer</button>
+          </form>
+          <div id="response"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script src="/api.js" type="module"></script>
+</body>
+</html>

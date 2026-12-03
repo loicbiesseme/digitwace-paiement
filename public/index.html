@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mini-système de paiement</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Mini-système de paiement</h1>
+        <p><a href="/api">Tester l'API</a></p>
+      </header>
+
+      <div id="message" hidden>
+        <p id="message-text" role="status" aria-live="polite"></p>
+        <button id="message-close" type="button" aria-label="Fermer le message">×</button>
+      </div>
+
+      <div id="guest" hidden>
+        <section>
+          <h2>Se connecter</h2>
+          <form id="login-form">
+            <label>Identifiant <input name="username" autocomplete="username" placeholder="loic-4821" autocapitalize="none" spellcheck="false" required /></label>
+            <label>Mot de passe <input name="password" type="password" autocomplete="current-password" maxlength="128" required /></label>
+            <button>Se connecter</button>
+          </form>
+        </section>
+
+        <section>
+          <h2>Créer un compte</h2>
+          <form id="user-form">
+            <label>Nom <input name="name" autocomplete="name" value="Loïc Biesseme" maxlength="100" required /></label>
+            <label>Solde initial <input name="initialBalance" type="number" min="0" step="1" placeholder="ex. 100000" required /></label>
+            <label>Mot de passe <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required /></label>
+            <button>Créer mon compte</button>
+          </form>
+        </section>
+      </div>
+
+      <div id="account" hidden>
+        <section class="balance">
+          <h2>1. Solde disponible</h2>
+          <p id="balance"></p>
+          <p class="muted"><span id="user-name"></span> · identifiant <code id="username"></code></p>
+          <form id="funds-form" hidden>
+            <label>Montant à ajouter (test) <input name="amount" type="number" min="1" step="1" placeholder="ex. 50000" required /></label>
+            <button>Ajouter au solde</button>
+          </form>
+          <div class="actions">
+            <button id="refresh" class="secondary" type="button">Actualiser</button>
+            <button id="logout" class="secondary" type="button">Se déconnecter</button>
+          </div>
+        </section>
+
+        <section>
+          <h2>2. Paiement</h2>
+          <form id="payment-form">
+            <label>Montant <input name="amount" type="number" min="1" step="1" placeholder="ex. 30000" required /></label>
+            <label>Libellé <input name="description" maxlength="200" placeholder="facultatif" /></label>
+            <label id="failure-option" class="check" hidden> <input name="simulate" type="checkbox" /> Simuler une panne pendant le traitement </label>
+            <button>Payer</button>
+            <button id="new-key" class="secondary" type="button">Nouvelle demande</button>
+          </form>
+
+          <h3>Deux paiements en même temps</h3>
+          <form id="concurrent-form">
+            <label>Premier montant <input name="first" type="number" min="1" step="1" placeholder="ex. 80000" required /></label>
+            <label>Second montant <input name="second" type="number" min="1" step="1" placeholder="ex. 50000" required /></label>
+            <button class="secondary">Envoyer en même temps</button>
+          </form>
+        </section>
+
+        <section>
+          <h2>3. Historique</h2>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Référence</th>
+                  <th>Montant</th>
+                  <th>Statut</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="history"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>4. Rechercher un paiement</h2>
+          <form id="lookup-form">
+            <label>Référence <input name="reference" placeholder="PAY-..." required /></label>
+            <button>Consulter</button>
+          </form>
+          <pre id="detail" hidden></pre>
+        </section>
+      </div>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

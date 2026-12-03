@@ -1,0 +1,82 @@
+/* Police Nunito servie par l'application (licence SIL OFL, voir fonts/LICENSE_FONT.txt). */
+@font-face { font-family: Nunito; font-weight: 500; font-display: swap; src: url(/fonts/Nunito_500Medium.ttf) format("truetype"); }
+@font-face { font-family: Nunito; font-weight: 700; font-display: swap; src: url(/fonts/Nunito_700Bold.ttf) format("truetype"); }
+@font-face { font-family: Nunito; font-weight: 800; font-display: swap; src: url(/fonts/Nunito_800ExtraBold.ttf) format("truetype"); }
+@font-face { font-family: Nunito; font-weight: 900; font-display: swap; src: url(/fonts/Nunito_900Black.ttf) format("truetype"); }
+
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --text: #3c3c3c;
+  --muted: #777;
+  --border: #e5e5e5;
+  --chip: #f7f7f7;
+  --button-bg: #fff;
+  --accent: #0b5fff;
+  --accent-deep: #0845bd;
+  --ok: #3d8f02;
+  --ko: #d93636;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131f24;
+    --text: #f1f7fb;
+    --muted: #8fa3ad;
+    --border: #37464f;
+    --chip: #212e35;
+    --button-bg: #1b2a31;
+    --accent: #3d7fff;
+    --accent-deep: #2459c4;
+    --ok: #79d634;
+    --ko: #ff7a7a;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 500 16px/1.5 Nunito, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 760px; margin: 0 auto; padding: 16px 16px 32px; }
+h1 { margin: 8px 0 0; font-size: 1.8rem; font-weight: 900; line-height: 1.2; }
+h2 { margin: 0 0 14px; font-size: 1.25rem; font-weight: 900; }
+
+/* Cartes : bordure de 2px et ombre pleine vers le bas, sans flou */
+section { background: var(--bg); border: 2px solid var(--border); border-radius: 22px; box-shadow: 0 8px 0 var(--border); padding: 22px 20px; margin-top: 28px; }
+
+form { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin-bottom: 14px; }
+label { display: flex; flex-direction: column; gap: 6px; flex: 1 1 180px; min-width: 0; font-size: 0.9rem; font-weight: 800; }
+label.check { flex-direction: row; align-items: center; flex-basis: 100%; }
+input { font: 700 1rem/1.4 Nunito, system-ui, sans-serif; padding: 11px 14px; border: 2px solid var(--border); border-radius: 16px; background: var(--chip); color: inherit; width: 100%; min-width: 0; }
+input:focus-visible { outline: none; border-color: var(--accent); }
+input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); }
+
+/* Boutons 3D : bord bas plus foncé, enfoncé au clic */
+button { font: 800 0.9rem/1.2 Nunito, system-ui, sans-serif; letter-spacing: 0.8px; text-transform: uppercase; padding: 15px 24px; margin-bottom: 4px; border: 0; border-radius: 16px; background: var(--accent); color: #fff; box-shadow: 0 4px 0 var(--accent-deep); cursor: pointer; transition: filter 0.15s, transform 0.08s, box-shadow 0.08s; }
+button:hover { filter: brightness(1.06); }
+button:active { transform: translateY(4px); box-shadow: 0 0 0 var(--accent-deep); }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+button.secondary { padding: 13px 22px; background: var(--button-bg); color: var(--accent); border: 2px solid var(--border); box-shadow: 0 4px 0 var(--border); }
+button.secondary:active { box-shadow: 0 0 0 var(--border); }
+button:disabled { opacity: 0.5; cursor: wait; }
+
+h3 { margin: 22px 0 12px; padding-top: 18px; border-top: 2px solid var(--border); font-size: 1.05rem; font-weight: 800; }
+code { overflow-wrap: anywhere; }
+header a { color: var(--accent); font-weight: 800; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.muted { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+#balance { margin: 0; font-size: 2.4rem; font-weight: 900; line-height: 1.2; }
+#message { position: sticky; top: 8px; z-index: 1; display: flex; align-items: flex-start; gap: 12px; margin-top: 16px; padding: 13px 12px 13px 16px; border: 2px solid var(--border); border-bottom-width: 4px; border-radius: 16px; background: var(--bg); font-weight: 800; }
+#message-text { flex: 1; min-width: 0; margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+#message-close, #message-close:active { flex: none; width: 28px; height: 28px; margin: -2px 0; padding: 0; border-radius: 50%; background: var(--chip); color: var(--muted); box-shadow: none; transform: none; font-size: 1.2rem; line-height: 1; letter-spacing: 0; }
+#message-close:hover { color: var(--text); }
+.ok { color: var(--ok); }
+.ko { color: var(--ko); }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; font-weight: 700; }
+th, td { text-align: left; padding: 10px 6px; border-bottom: 2px solid var(--border); white-space: nowrap; }
+th { color: var(--muted); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+tbody tr:last-child td { border-bottom: 0; }
+td button, td button:active { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; transform: none; color: var(--accent); font: 700 0.8rem ui-monospace, monospace; letter-spacing: 0; text-transform: none; }
+pre { overflow-x: auto; margin-bottom: 0; padding: 14px; border: 2px solid var(--border); border-radius: 16px; background: var(--chip); font-size: 0.82rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}
